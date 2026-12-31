@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>vincent-xixi · 个人空间</title>
+<meta name="description" content="vincent-xixi 的 GitHub 个人空间：走过的山川、写过的代码，和还没做完的梦。" />
+<!--
+  想换成自己的背景照片：把下面 .hero 的 background 改成
+  background: url('assets/bg.jpg') center/cover no-repeat;
+  再把图片上传到同仓库的 assets 目录即可。当前版本为纯 CSS 绘制，零外部依赖。
+-->
+<style>
+  :root {
+    --page: #f1f2f4;
+    --card: #ffffff;
+    --ink: #2f3038;
+    --muted: #85868f;
+    --line: #ececf0;
+    --accent: #d9706c;
+    --accent-soft: #fbeceb;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--page); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    line-height: 1.8; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body.dark {
+    --page: #14161d; --card: #1d202a; --ink: #e9eaf0; --muted: #9a9daa;
+    --line: #2b2f3b; --accent: #f0958c; --accent-soft: #2e2429;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1000px, 90vw); margin: 0 auto; }
+
+  /* ---------- 全屏首屏 ---------- */
+  .hero {
+    position: relative; height: 100vh; min-height: 620px; overflow: hidden;
+    background: linear-gradient(180deg, #c97b7d 0%, #dc8e88 38%, #e79f92 68%, #c96f70 100%);
+    color: #fff;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(120,35,50,.28), rgba(150,45,60,.18) 45%, rgba(120,35,55,.42));
+  }
+  .glow {
+    position: absolute; width: 760px; height: 460px; left: 50%; top: 6%;
+    transform: translateX(-50%); border-radius: 50%; pointer-events: none;
+    background: radial-gradient(ellipse, rgba(255,225,215,.5), transparent 68%);
+    filter: blur(20px);
+  }
+  .mountains { position: absolute; bottom: 0; left: 0; width: 100%; height: 78%; }
+  .mountains path { stroke: rgba(255,255,255,.06); stroke-width: 1; }
+  .petals { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+  .petal {
+    position: absolute; top: -8%; width: 9px; height: 9px;
+    background: rgba(255,255,255,.72); border-radius: 70% 0 70% 0;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0%   { transform: translate3d(0,-10vh,0) rotate(0deg); opacity: 0; }
+    10%  { opacity: .9; }
+    100% { transform: translate3d(90px,112vh,0) rotate(540deg); opacity: 0; }
+  }
+
+  .nav {
+    position: absolute; z-index: 6; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px; padding: 0 max(5vw, 24px);
+    background: linear-gradient(180deg, rgba(60,20,35,.22), transparent);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: .02em; }
+  .brand .mark {
+    width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; font-size: .85rem;
+    background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(6px);
+  }
+  .menu { display: flex; align-items: center; gap: 26px; font-size: .9rem; }
+  .menu a { opacity: .92; transition: opacity .2s, transform .2s; }
+  .menu a:hover { opacity: 1; transform: translateY(-2px); }
+  .icon-btn {
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); color: #fff;
+    width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: .9rem;
+    display: grid; place-items: center; transition: background .2s;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,.3); }
+  .menu-btn { display: none; }
+
+  .hero-inner {
+    position: absolute; z-index: 5; top: 46%; left: 50%; transform: translate(-50%,-50%);
+    width: min(900px, 88vw); text-align: center;
+  }
+  .hero-inner h1 {
+    font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 600; letter-spacing: .01em;
+    text-shadow: 0 4px 30px rgba(90,25,40,.28); line-height: 1.2;
+  }
+  .subtitle { margin: 16px auto 0; font-size: clamp(.95rem, 1.8vw, 1.15rem); opacity: .92; text-shadow: 0 2px 12px rgba(90,25,40,.3); }
+  .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+  .pill {
+    padding: 9px 26px; border: 1px solid rgba(255,255,255,.75); border-radius: 999px;
+    font-size: .88rem; letter-spacing: .06em; background: rgba(255,255,255,.08);
+    backdrop-filter: blur(4px); transition: background .25s, color .25s, transform .25s;
+  }
+  .pill:hover { background: #fff; color: #b85f63; transform: translateY(-2px); }
+  .hero-bottom {
+    position: absolute; z-index: 5; bottom: 34px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 22px; font-size: 1.05rem; opacity: .9;
+  }
+  .hero-bottom a:hover { opacity: .7; }
+
+  /* ---------- 内容区 ---------- */
+  main { padding: 0 0 70px; }
+  .sheet {
+    position: relative; margin-top: -46px; z-index: 7;
+    background: var(--card); border-radius: var(--radius);
+    box-shadow: 0 18px 50px rgba(35,25,40,.09); padding: 48px clamp(24px, 5vw, 64px);
+  }
+  .quote { text-align: center; padding-bottom: 34px; border-bottom: 1px solid var(--line); }
+  .quote h2 { font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+  .quote p { color: var(--muted); font-size: .94rem; margin-top: 10px; }
+  section { padding-top: 42px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 22px; }
+  .sec-head h3 { font-size: 1.25rem; font-weight: 600; }
+  .sec-head span { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .box {
+    border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+    background: var(--card); transition: transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .box:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(35,25,40,.08); border-color: var(--accent); }
+  .box .ico { font-size: 1.4rem; }
+  .box h4 { margin: 10px 0 6px; font-size: 1.02rem; }
+  .box p { color: var(--muted); font-size: .9rem; }
+  .box .more { display: inline-block; margin-top: 14px; font-size: .85rem; color: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag { padding: 7px 16px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .86rem; }
+  .contact { text-align: center; padding: 36px 20px 8px; border-top: 1px solid var(--line); margin-top: 42px; }
+  .contact h3 { font-size: 1.3rem; margin-bottom: 8px; }
+  .contact p { color: var(--muted); font-size: .93rem; margin-bottom: 20px; }
+  .btn-solid {
+    display: inline-block; padding: 10px 26px; border-radius: 999px; background: var(--accent);
+    color: #fff; font-size: .9rem; transition: transform .2s, opacity .2s;
+  }
+  .btn-solid:hover { transform: translateY(-2px); opacity: .9; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 0 0 44px; }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  @media (max-width: 760px) {
+    .menu { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 0;
+      background: rgba(90,35,50,.94); padding: 12px 6vw 18px; backdrop-filter: blur(10px); }
+    .menu.open { display: flex; }
+    .menu a { padding: 8px 0; }
+    .menu-btn { display: grid; }
+    .grid { grid-template-columns: 1fr; }
+    .sheet { padding: 34px 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .petal { display: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero" id="top">
+  <div class="glow"></div>
+  <svg class="mountains" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e8a89d" /><stop offset="1" stop-color="#d0807c" />
+      </linearGradient>
+      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d88b83" /><stop offset="1" stop-color="#b96468" />
+      </linearGradient>
+      <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c47472" /><stop offset="1" stop-color="#9c5058" />
+      </linearGradient>
+    </defs>
+    <path fill="url(#far)" opacity=".85" d="M0 560 L150 470 L300 520 L500 380 L690 500 L890 350 L1090 480 L1270 400 L1440 500 L1440 900 L0 900 Z" />
+    <path fill="url(#mid)" opacity=".9" d="M0 660 L170 560 L350 630 L560 480 L760 620 L980 500 L1200 630 L1440 540 L1440 900 L0 900 Z" />
+    <path fill="url(#near)" d="M0 770 L210 670 L430 750 L650 640 L870 750 L1090 660 L1300 760 L1440 690 L1440 900 L0 900 Z" />
+  </svg>
+  <div class="petals" id="petals"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top"><span class="mark">✦</span>vincent-xixi</a>
+    <nav class="menu" id="menu">
+      <a href="#top">Index</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/xixistdio" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div style="display:flex;gap:10px">
+      <button class="icon-btn" id="themeBtn" title="切换深浅色" aria-label="切换深浅色">☾</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开导航">☰</button>
+    </div>
+  </header>
+
+  <div class="hero-inner">
+    <h1>vincent-xixi</h1>
+    <p class="subtitle">走过山川，写过代码；把零散的日子，慢慢收进这里。</p>
+    <div class="actions">
+      <a class="pill" href="#content">⌄ &nbsp; START</a>
+      <a class="pill" href="https://github.com/xixistdio" target="_blank" rel="noopener">⚙ &nbsp; GITHUB</a>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <a href="#top" title="回到顶部">⌂</a>
+    <a href="https://github.com/xixistdio" target="_blank" rel="noopener" title="GitHub">☰</a>
+  </div>
+</div>
+
+<main id="content">
+  <div class="wrap sheet">
+    <div class="quote">
+      <h2>✦ 慢慢来，比较快</h2>
+      <p>这里是我的个人空间：一些项目、一点笔记，和还在生长中的想法。</p>
+    </div>
+
+    <section id="about" class="reveal">
+      <div class="sec-head"><h3>关于我</h3><span>About</span></div>
+      <div class="grid">
+        <div class="box"><span class="ico">🔭</span><h4>正在做</h4><p>把日常里的想法变成能跑起来的小项目，边做边把过程记录下来。</p></div>
+        <div class="box"><span class="ico">🌱</span><h4>正在学</h4><p>新工具、新写法，一点点补齐工程化能力，保持好奇比什么都重要。</p></div>
+        <div class="box"><span class="ico">💡</span><h4>关注</h4><p>简洁好用的产品体验、自动化与效率工具，还有那些让人会心一笑的小细节。</p></div>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <div class="sec-head"><h3>项目与收藏</h3><span>Projects</span></div>
+      <div class="grid">
+        <a class="box" href="https://github.com/xixistdio?tab=repositories" target="_blank" rel="noopener">
+          <span class="ico">📦</span><h4>我的仓库</h4><p>日常项目、练习与随手做的实验，都放在这里。</p><span class="more">查看全部 →</span>
+        </a>
+        <a class="box" href="https://github.com/xixistdio?tab=stars" target="_blank" rel="noopener">
+          <span class="ico">⭐</span><h4>收藏清单</h4><p>遇到过的好工具与好代码，攒成一份慢慢变长的书单。</p><span class="more">去看看 →</span>
+        </a>
+        <a class="box" href="https://github.com/xixistdio" target="_blank" rel="noopener">
+          <span class="ico">🐙</span><h4>GitHub 资料页</h4><p>自我介绍、动态统计与联系方式，在资料页里更完整。</p><span class="more">打开资料页 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <div class="sec-head"><h3>常用技术栈</h3><span>Skills</span></div>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span>
+        <span class="tag">HTML / CSS</span><span class="tag">Git</span><span class="tag">Node.js</span>
+        <span class="tag">AI 工具链</span><span class="tag">自动化脚本</span>
+      </div>
+    </section>
+
+    <div class="contact" id="contact">
+      <h3>聊聊？</h3>
+      <p>不管是想法、合作，还是单纯想打个招呼，都欢迎写信给我。</p>
+      <a class="btn-solid" href="mailto:xixistdio@yeah.net">✉ &nbsp; xixistdio@yeah.net</a>
+    </div>
+  </div>
+</main>
+
+<footer>© <span id="year">2026</span> vincent-xixi · Built with GitHub Pages ✦</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  (function petals() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var box = document.getElementById('petals');
+    for (var i = 0; i < 22; i++) {
+      var p = document.createElement('span');
+      p.className = 'petal';
+      var size = 5 + Math.random() * 9;
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.width = size + 'px'; p.style.height = size * 1.2 + 'px';
+      p.style.opacity = .35 + Math.random() * .55;
+      p.style.animationDuration = (9 + Math.random() * 11) + 's';
+      p.style.animationDelay = '-' + (Math.random() * 18) + 's';
+      box.appendChild(p);
+    }
+  })();
+  var themeBtn = document.getElementById('themeBtn');
+  themeBtn.addEventListener('click', function () {
+    document.body.classList.toggle('dark');
+    themeBtn.textContent = document.body.classList.contains('dark') ? '☀' : '☾';
+  });
+  var menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', function () { document.getElementById('menu').classList.toggle('open'); });
+  document.querySelectorAll('#menu a').forEach(function (a) {
+    a.addEventListener('click', function () { document.getElementById('menu').classList.remove('open'); });
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+</script>
+</body>
+</html>
