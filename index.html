@@ -6,9 +6,15 @@
 <title>vincent-xixi · 个人空间</title>
 <meta name="description" content="vincent-xixi 的 GitHub 个人空间：走过的山川、写过的代码，和还没做完的梦。" />
 <!--
-  想换成自己的背景照片：把下面 .hero 的 background 改成
+  想换成自己的背景照片：把下面 .scenery 的 background 改成
   background: url('assets/bg.jpg') center/cover no-repeat;
   再把图片上传到同仓库的 assets 目录即可。当前版本为纯 CSS 绘制，零外部依赖。
+
+  自定义域名（与参考站 wensite.top 同一套做法）：
+  1) 在仓库 Settings → Pages → Custom domain 填入域名，GitHub 会自动生成 CNAME 文件；
+  2) 在域名注册商处加一条 CNAME：www → xixistdio.github.io，
+     裸域名则加 4 条 A 记录：185.199.108.153 / 109.153 / 110.153 / 111.153；
+  3) 等 DNS 生效后勾选 Enforce HTTPS。
 -->
 <style>
   :root {
@@ -38,12 +44,17 @@
   /* ---------- 全屏首屏 ---------- */
   .hero {
     position: relative; height: 100vh; min-height: 620px; overflow: hidden;
+    background: #c97b7d; color: #fff;
+  }
+  .scenery {
+    position: absolute; inset: 0; z-index: 0;
     background: linear-gradient(180deg, #c97b7d 0%, #dc8e88 38%, #e79f92 68%, #c96f70 100%);
-    color: #fff;
+    filter: hue-rotate(var(--hue, 0deg));
+    transition: filter 2.4s ease-in-out;
   }
   .hero::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, rgba(120,35,50,.28), rgba(150,45,60,.18) 45%, rgba(120,35,55,.42));
+    background: linear-gradient(180deg, rgba(120,35,50,.20), rgba(150,45,60,.10) 45%, rgba(120,35,55,.32));
   }
   .glow {
     position: absolute; width: 760px; height: 460px; left: 50%; top: 6%;
@@ -95,7 +106,17 @@
     font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 600; letter-spacing: .01em;
     text-shadow: 0 4px 30px rgba(90,25,40,.28); line-height: 1.2;
   }
-  .subtitle { margin: 16px auto 0; font-size: clamp(.95rem, 1.8vw, 1.15rem); opacity: .92; text-shadow: 0 2px 12px rgba(90,25,40,.3); }
+  .subtitle { margin: 16px auto 0; max-width: 820px; line-height: 1.9; font-size: clamp(.9rem, 1.6vw, 1.08rem); opacity: .94; text-shadow: 0 2px 12px rgba(90,25,40,.3); }
+  .subtitle::after { content: "|"; margin-left: 3px; font-weight: 300; animation: blink 1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hues { display: flex; justify-content: center; gap: 9px; margin-top: 30px; }
+  .hues button {
+    width: 9px; height: 9px; padding: 0; border-radius: 50%; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.75); background: transparent;
+    transition: background .25s, transform .25s;
+  }
+  .hues button:hover { transform: scale(1.3); }
+  .hues button.active { background: #fff; transform: scale(1.25); }
   .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
   .pill {
     padding: 9px 26px; border: 1px solid rgba(255,255,255,.75); border-radius: 999px;
@@ -166,6 +187,7 @@
 <body>
 
 <div class="hero" id="top">
+  <div class="scenery">
   <div class="glow"></div>
   <svg class="mountains" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
     <defs>
@@ -183,6 +205,7 @@
     <path fill="url(#mid)" opacity=".9" d="M0 660 L170 560 L350 630 L560 480 L760 620 L980 500 L1200 630 L1440 540 L1440 900 L0 900 Z" />
     <path fill="url(#near)" d="M0 770 L210 670 L430 750 L650 640 L870 750 L1090 660 L1300 760 L1440 690 L1440 900 L0 900 Z" />
   </svg>
+  </div>
   <div class="petals" id="petals"></div>
 
   <header class="nav">
@@ -203,11 +226,12 @@
 
   <div class="hero-inner">
     <h1>vincent-xixi</h1>
-    <p class="subtitle">走过山川，写过代码；把零散的日子，慢慢收进这里。</p>
+    <p class="subtitle" id="subtitle">天地不仁，以万物为刍狗；圣人不仁，以百姓为刍狗</p>
     <div class="actions">
       <a class="pill" href="#content">⌄ &nbsp; START</a>
       <a class="pill" href="https://github.com/xixistdio" target="_blank" rel="noopener">⚙ &nbsp; GITHUB</a>
     </div>
+    <div class="hues" id="hues" aria-label="切换背景色调"></div>
   </div>
 
   <div class="hero-bottom">
@@ -268,6 +292,45 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* 背景色调自动变换：定时轮播 + 可点击指示器
+     （对应参考站 Hexo matery 的 cover carousel：setInterval 5s 自动 next + data-indicators） */
+  var HUES = [0, -32, 28, 195, 235, 300];
+  var heroEl = document.querySelector('.hero');
+  var huesBox = document.getElementById('hues');
+  var hueIndex = 0, hueTimer;
+  HUES.forEach(function (h, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.title = '背景色调 ' + (i + 1);
+    b.addEventListener('click', function () { setHue(i); schedule(); });
+    huesBox.appendChild(b);
+  });
+  function setHue(i) {
+    hueIndex = i;
+    heroEl.style.setProperty('--hue', HUES[i] + 'deg');
+    Array.prototype.forEach.call(huesBox.children, function (b, j) { b.classList.toggle('active', j === i); });
+  }
+  function schedule() {
+    clearInterval(hueTimer);
+    hueTimer = setInterval(function () { setHue((hueIndex + 1) % HUES.length); }, 6000);
+  }
+  setHue(0);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) schedule();
+
+  /* 副标题逐字打字并循环（对应参考站 typed.js 的 loop + showCursor） */
+  (function typewriter() {
+    var el = document.getElementById('subtitle');
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var full = el.textContent, i = 0, deleting = false;
+    (function tick() {
+      el.textContent = full.slice(0, i);
+      if (!deleting && i < full.length) { i++; setTimeout(tick, 130); }
+      else if (!deleting) { deleting = true; setTimeout(tick, 3200); }
+      else if (i > 0) { i--; setTimeout(tick, 65); }
+      else { deleting = false; setTimeout(tick, 550); }
+    })();
+  })();
+
   (function petals() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var box = document.getElementById('petals');
