@@ -144,6 +144,9 @@
   .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 22px; }
   .sec-head h3 { font-size: 1.25rem; font-weight: 600; }
   .sec-head span { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .sec-note { margin: -10px 0 20px; color: var(--muted); font-size: .9rem; }
+  .sec-note b { color: var(--accent); font-weight: 600; }
+  .oa-tag { display: inline-block; margin-top: 16px; padding: 7px 16px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .86rem; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .box {
     border: 1px solid var(--line); border-radius: 14px; padding: 24px;
@@ -177,6 +180,8 @@
   .post-body pre { background: var(--page); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: .85rem; line-height: 1.7; margin-bottom: 16px; }
   .post-body pre code { background: none; padding: 0; color: var(--ink); }
   .post-note { font-size: .86rem !important; color: var(--muted) !important; border-left: 3px solid var(--accent); padding-left: 14px; }
+  .post-source { font-size: .85rem; color: var(--muted); margin-top: 20px; }
+  .post-source a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); }
   .contact { text-align: center; padding: 36px 20px 8px; border-top: 1px solid var(--line); margin-top: 42px; }
   .contact h3 { font-size: 1.3rem; margin-bottom: 8px; }
   .contact p { color: var(--muted); font-size: .93rem; margin-bottom: 20px; }
@@ -280,7 +285,29 @@
 
     <section id="posts" class="reveal">
       <div class="sec-head"><h3>日志</h3><span>Logs</span></div>
+      <p class="sec-note">一部分来自公众号 <b>「AI闲钓局」</b>，一部分是自己动手记下的。</p>
       <div class="post-list">
+
+        <details class="post">
+          <summary>
+            <span class="post-date">2026.10.10</span>
+            <span class="post-title">原来接纳别人的缺点，是放过自己</span>
+            <span class="post-tag">公众号 · 生活随笔</span>
+            <span class="post-toggle">阅读全文 ↓</span>
+          </summary>
+          <article class="post-body">
+            <p>前阵子刷到个视频，说离婚的第一个高发期是婚龄 5.2 年，核心原因不是不爱了，是两个人都不会处理冲突。我当时盯着屏幕愣了好久，这不就是我之前的样子吗？</p>
+            <p>我总爱盯着身边人的缺点较劲。结婚前觉得他踏实稳重，结婚后就嫌他木讷，连说句情话都费劲；看他下班往沙发上一瘫就来气，觉得他眼里没活，根本不体谅我做家务的辛苦。他也委屈，说在外忙了一天，回家就想喘口气。我们就这么吵了又吵，把当初的感情吵得越来越淡。</p>
+            <p>后来才慢慢明白，我盯着他的缺点不放，其实是在跟自己较劲。我把「我以为的对」当成了标准，却忘了每个人都有自己的成长轨迹和行为习惯。</p>
+            <p>这种较劲不止在婚姻里。工作中我也总吐槽同事做事慢，觉得他拖了团队的进度，可后来才发现，他总能把细节抠得很到位，避免了很多后续的麻烦。对父母我也不耐烦，总嫌他们观念老，舍不得花钱，可转头就看见他们把攒的钱偷偷塞给我，说让我别太省。</p>
+            <p>原来那些我眼里的缺点，换个角度看，都是特点。他的木讷里藏着踏实，同事的慢里藏着细心，父母的抠门里藏着疼爱。</p>
+            <p>我以前总觉得，接纳别人的缺点是委屈自己。现在才懂，真正的接纳，是承认人和人本来就不一样，不用把自己的标准套在别人身上。你改变不了别人，能改变的只有自己的心态。</p>
+            <p>现在我试着换了个方式。他瘫在沙发上的时候，我不再指责，而是递杯温水，说句「辛苦了」；同事做事慢的时候，我会先看看他的成果，再提建议；父母唠叨的时候，我就笑着听着，不再反驳。</p>
+            <p>神奇的是，我不再觉得委屈，反而觉得心里轻松了很多。原来接纳别人的缺点，不是放过别人，是放过自己。</p>
+            <p>人生路上，我们会遇到很多人，他们都带着自己的缺点和优点。与其盯着缺点内耗，不如试着换个角度，看看背后的温暖。当你不再较劲，你会发现，身边的人都很可爱，日子也会过得越来越舒服。</p>
+            <p class="post-source">原文发表于公众号「AI闲钓局」 · <a href="https://mp.weixin.qq.com/s/QDrOJk435iTd8-sxStFSpQ" target="_blank" rel="noopener">阅读原文 ↗</a></p>
+          </article>
+        </details>
 
         <details class="post">
           <summary>
@@ -396,6 +423,7 @@
       <h3>聊聊？</h3>
       <p>不管是想法、合作，还是单纯想打个招呼，都欢迎写信给我。</p>
       <a class="btn-solid" href="mailto:xixistdio@yeah.net">✉ &nbsp; xixistdio@yeah.net</a>
+      <div><span class="oa-tag">公众号 · AI闲钓局</span></div>
     </div>
   </div>
 </main>
