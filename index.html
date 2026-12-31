@@ -156,6 +156,27 @@
   .box .more { display: inline-block; margin-top: 14px; font-size: .85rem; color: var(--accent); }
   .tags { display: flex; flex-wrap: wrap; gap: 10px; }
   .tag { padding: 7px 16px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .86rem; }
+  /* 日志 */
+  .post-list { display: grid; gap: 14px; }
+  .post { border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; transition: border-color .25s, box-shadow .25s; }
+  .post:hover, .post[open] { border-color: var(--accent); box-shadow: 0 10px 26px rgba(35,25,40,.06); }
+  .post summary { list-style: none; cursor: pointer; padding: 22px 26px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .post summary::-webkit-details-marker { display: none; }
+  .post-date { font-size: .8rem; color: var(--muted); letter-spacing: .06em; }
+  .post-title { font-size: 1.06rem; font-weight: 600; flex: 1 1 260px; }
+  .post-tag { font-size: .76rem; color: var(--accent); background: var(--accent-soft); padding: 4px 11px; border-radius: 999px; }
+  .post-toggle { font-size: .82rem; color: var(--muted); white-space: nowrap; }
+  .post[open] .post-toggle { color: var(--accent); }
+  .post-body { border-top: 1px solid var(--line); padding: 28px clamp(22px, 4vw, 44px) 34px; max-width: 760px; margin: 0 auto; }
+  .post-body h4 { font-size: 1.04rem; margin: 26px 0 10px; }
+  .post-body h4:first-child { margin-top: 0; }
+  .post-body p { color: var(--ink); font-size: .95rem; margin-bottom: 14px; }
+  .post-body ul { margin: 0 0 16px 20px; font-size: .94rem; }
+  .post-body li { margin-bottom: 7px; }
+  .post-body code { background: var(--accent-soft); color: var(--accent); padding: 2px 6px; border-radius: 5px; font-size: .88em; }
+  .post-body pre { background: var(--page); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: .85rem; line-height: 1.7; margin-bottom: 16px; }
+  .post-body pre code { background: none; padding: 0; color: var(--ink); }
+  .post-note { font-size: .86rem !important; color: var(--muted) !important; border-left: 3px solid var(--accent); padding-left: 14px; }
   .contact { text-align: center; padding: 36px 20px 8px; border-top: 1px solid var(--line); margin-top: 42px; }
   .contact h3 { font-size: 1.3rem; margin-bottom: 8px; }
   .contact p { color: var(--muted); font-size: .93rem; margin-bottom: 20px; }
@@ -213,6 +234,7 @@
     <nav class="menu" id="menu">
       <a href="#top">Index</a>
       <a href="#about">About</a>
+      <a href="#posts">Logs</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -253,6 +275,96 @@
         <div class="box"><span class="ico">🔭</span><h4>正在做</h4><p>把日常里的想法变成能跑起来的小项目，边做边把过程记录下来。</p></div>
         <div class="box"><span class="ico">🌱</span><h4>正在学</h4><p>新工具、新写法，一点点补齐工程化能力，保持好奇比什么都重要。</p></div>
         <div class="box"><span class="ico">💡</span><h4>关注</h4><p>简洁好用的产品体验、自动化与效率工具，还有那些让人会心一笑的小细节。</p></div>
+      </div>
+    </section>
+
+    <section id="posts" class="reveal">
+      <div class="sec-head"><h3>日志</h3><span>Logs</span></div>
+      <div class="post-list">
+
+        <details class="post">
+          <summary>
+            <span class="post-date">2026.12.31</span>
+            <span class="post-title">用 GitHub Pages 搭一个自己的角落</span>
+            <span class="post-tag">建站 · GitHub Pages</span>
+            <span class="post-toggle">阅读全文 ↓</span>
+          </summary>
+          <article class="post-body">
+            <p>把东西放在别人的平台上，方便，但门槛和排版都不归自己管。想要一个能按自己节奏改的地方，成本最低的办法其实还是 GitHub Pages —— 一个仓库、一个 HTML 文件，就够了。</p>
+
+            <h4>两个「首页」不是一回事</h4>
+            <p>刚开始很容易搞混。<code>github.com/用户名</code> 是 GitHub 的个人资料页，上面是头像、简介、仓库和贡献格子；想让它更完整，可以建一个与用户名同名的公开仓库，写一份 <code>README.md</code>，内容会自动显示在资料页顶部。而 <code>用户名.github.io</code> 是真正属于自己的网站，仓库名必须严格等于这个地址。</p>
+            <p>两者可以互相指：资料页的 URL 字段填网站地址，网站里再放回 GitHub 的链接。这样别人从任何一头进来，都能走到另一头。</p>
+
+            <h4>上线其实只有三步</h4>
+            <ul>
+              <li>新建公开仓库 <code>用户名.github.io</code>，把 <code>index.html</code> 放进根目录；</li>
+              <li>Settings → Pages，来源选 <code>Deploy from a branch</code>、<code>main</code>、<code>/ (root)</code>（同名仓库通常会自动配好）；</li>
+              <li>等几十秒构建完成，访问 <code>https://用户名.github.io</code>。</li>
+            </ul>
+            <p>之后每次改文件提交一次，站点就更新一次。有个小坑：GitHub 的 CDN 有缓存（<code>max-age=600</code>），刚提交完打开可能还是旧版，等几分钟或加个查询参数强制取新内容就能看到。</p>
+
+            <h4>想要自己的域名</h4>
+            <p>Pages 送的只是二级域名，顶级域名得自己去注册商买、按年续费，托管本身依然免费。在 Pages 的 Custom domain 里填域名，GitHub 会自动生成 <code>CNAME</code> 文件；域名商那边加一条 CNAME 指向 <code>用户名.github.io</code>，裸域名则加四条 A 记录（<code>185.199.108/109/110/111.153</code>），最后勾上 Enforce HTTPS。</p>
+
+            <p class="post-note">说到底，值得做的不是「搭个站」这个动作，而是有一个地方，写什么、长什么样、什么时候改，都由自己决定。</p>
+          </article>
+        </details>
+
+        <details class="post">
+          <summary>
+            <span class="post-date">2026.12.31</span>
+            <span class="post-title">天地不仁，以万物为刍狗：把它放在首页</span>
+            <span class="post-tag">随笔 · 读书</span>
+            <span class="post-toggle">阅读全文 ↓</span>
+          </summary>
+          <article class="post-body">
+            <p>《道德经》第五章：「天地不仁，以万物为刍狗；圣人不仁，以百姓为刍狗。」这句话被误读了两千多年，最常听到的理解是「老天无情，把人当草狗」。其实恰好相反。</p>
+
+            <h4>「不仁」不是冷酷</h4>
+            <p>「仁」在先秦语境里是一种有差等的、由亲近推及疏远的爱。所谓「不仁」，是说天地没有这种偏私：不会因为你虔诚就多给一点阳光，也不会因为你失意就少下一场雨。刍狗是祭祀时用草扎的狗，仪式中郑重其事，仪式后随手弃置 —— 不是轻贱，而是不额外附着人的情绪与期待。</p>
+            <p>王弼注得很干净：「天地任自然，无为无造，万物自相治理。」不干预，恰恰是让万物按自己的样子长。</p>
+
+            <h4>做东西时的一点提醒</h4>
+            <p>写代码、做产品、写文章，很容易不自觉地把自我感动加进去：觉得这一处设计精巧，读者就该停下来看；觉得花了很多时间，结果就该更好。但东西做完之后，它面对的是别人的节奏、别人的场景，跟你投入了多少情绪无关。</p>
+            <p>把这句放在首页，是给自己留一个提醒：少一点「我希望它被怎样看待」，多一点「它本来该是什么样」。该改的改，该删的删，别把不合适的东西硬留着。</p>
+
+            <p class="post-note">后半句「多言数穷，不如守中」也很好：话说得太满、动作做得太用力，反而容易见底。慢慢来，比较快。</p>
+          </article>
+        </details>
+
+        <details class="post">
+          <summary>
+            <span class="post-date">2026.12.31</span>
+            <span class="post-title">让首页自己换颜色：六套色调与一段打字机</span>
+            <span class="post-tag">前端 · CSS</span>
+            <span class="post-toggle">阅读全文 ↓</span>
+          </summary>
+          <article class="post-body">
+            <p>看过一些个人站的首屏：全屏风景图、顶部导航、中央大字、飘落的花瓣。它们大多靠 Hexo 主题实现 —— 放七张 banner 图，用 <code>new Date().getDay()</code> 按星期换一张，再用轮播组件定时切换，副标题交给打字机库循环输出。</p>
+            <p>照搬没问题，但我不想为了改个颜色去维护七张图、几个第三方库。于是换成纯 CSS 的做法。</p>
+
+            <h4>背景：一个滤镜就够了</h4>
+            <p>把天空渐变、山峦 SVG 和光晕一起包进一层 <code>.scenery</code>，文字与导航放在它之外，然后对这一层加滤镜：</p>
+            <pre><code>.scenery {
+  background: linear-gradient(180deg, #c97b7d, #dc8e88 38%, #e79f92 68%, #c96f70);
+  filter: hue-rotate(var(--hue, 0deg));
+  transition: filter 2.4s ease-in-out;
+}</code></pre>
+            <p>JavaScript 只需每隔 6 秒把 <code>--hue</code> 换成数列里的下一个角度（0 / -32 / 28 / 195 / 235 / 300），CSS 负责把 2.4 秒的过渡补成平滑渐变。红沙漠会依次变成玫紫、暖橙、青蓝、蓝紫……文字颜色完全不受影响，因为滤镜只作用在背景层。再加一排小圆点做指示器，点一下就能跳到指定色调并重置计时。</p>
+
+            <h4>副标题：不引库也能打字</h4>
+            <p>用一个递归的 <code>setTimeout</code> 逐字截取字符串就行：正向每 130ms 加一字，打完停 3.2 秒，再以 65ms 退格，循环。尾部那个闪烁光标只是一段 <code>::after</code> 加 <code>@keyframes blink</code>。花瓣同理，生成二十来个小方块，各给随机的位置、尺寸和动画时长。</p>
+
+            <h4>两个不能省的细节</h4>
+            <ul>
+              <li><code>prefers-reduced-motion: reduce</code> 时关掉自动换色、花瓣和打字机，避免让对动效敏感的人不适；</li>
+              <li>不依赖任何外部图片、CDN 或 JS 库，整页就是仓库里一个 <code>index.html</code>，本地双击也能完整打开。</li>
+            </ul>
+            <p class="post-note">有时候「做得像」不如「依赖少」：少一个外部服务，就少一处哪天突然加载不出来的空白。</p>
+          </article>
+        </details>
+
       </div>
     </section>
 
